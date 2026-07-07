@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 4 – Business Projects | MR Solver Tech & IT Learning Hub</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+  :root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --primary-light: #c7d2fe;
+    --secondary: #0ea5e9;
+    --accent: #f59e0b;
+    --dark: #0a0a14;
+    --dark2: #12121f;
+    --dark3: #1a1a2e;
+    --card-bg: #14142a;
+    --card-border: rgba(99,102,241,0.2);
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --gold: #f59e0b;
+    --green: #10b981;
+    --pink: #ec4899;
+    --orange: #f97316;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--dark);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── BG Effects ── */
+  .bg-canvas {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 10%, rgba(99,102,241,0.10) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 90%, rgba(245,158,11,0.08) 0%, transparent 55%),
+      radial-gradient(ellipse 50% 60% at 50% 50%, rgba(14,165,233,0.05) 0%, transparent 70%),
+      linear-gradient(135deg, #0a0a14 0%, #12121f 50%, #0a0a14 100%);
+  }
+
+  .bg-grid {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(99,102,241,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(99,102,241,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridShift 25s linear infinite;
+  }
+
+  @keyframes gridShift {
+    0%   { transform: translate(0,0); }
+    100% { transform: translate(60px,60px); }
+  }
+
+  .floating-orb {
+    position: fixed; border-radius: 50%; filter: blur(90px); z-index: 0; pointer-events: none;
+    animation: orbFloat 14s ease-in-out infinite;
+  }
+  .orb1 { width:450px; height:450px; background:rgba(99,102,241,0.07); top:-120px; left:-120px; }
+  .orb2 { width:350px; height:350px; background:rgba(245,158,11,0.06); bottom:-100px; right:-100px; animation-delay:-5s; }
+  .orb3 { width:280px; height:280px; background:rgba(14,165,233,0.05); top:40%; left:60%; animation-delay:-9s; }
+
+  @keyframes orbFloat {
+    0%,100% { transform: translateY(0) scale(1); }
+    33%      { transform: translateY(-35px) scale(1.05); }
+    66%      { transform: translateY(25px) scale(0.96); }
+  }
+
+  /* ── Particles ── */
+  .particle {
+    position: fixed; width:3px; height:3px; border-radius:50%;
+    background: rgba(99,102,241,0.4); pointer-events:none; z-index:0;
+    animation: particleFloat linear infinite;
+  }
+
+  @keyframes particleFloat {
+    0%   { transform: translateY(100vh) rotate(0deg); opacity:0; }
+    10%  { opacity:1; }
+    90%  { opacity:1; }
+    100% { transform: translateY(-10vh) rotate(720deg); opacity:0; }
+  }
+
+  /* ── Navbar ── */
+  .main-nav {
+    position: fixed; top:0; left:0; right:0; z-index:1000;
+    padding: 14px 40px;
+    background: rgba(10,10,20,0.88);
+    backdrop-filter: blur(28px);
+    border-bottom: 1px solid rgba(99,102,241,0.12);
+    display: flex; align-items:center; justify-content:space-between;
+    animation: slideDown .6s ease;
+  }
+
+  @keyframes slideDown { from { transform:translateY(-100%); opacity:0; } to { transform:translateY(0); opacity:1; } }
+
+  .nav-logo {
+    display:flex; align-items:center; gap:12px;
+    text-decoration:none;
+  }
+
+  .logo-icon {
+    width:46px; height:46px; border-radius:14px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    display:flex; align-items:center; justify-content:center;
+    font-size:22px;
+    box-shadow: 0 0 25px rgba(99,102,241,0.4);
+    animation: logoPulse 3s ease-in-out infinite;
+  }
+
+  @keyframes logoPulse {
+    0%,100% { box-shadow: 0 0 25px rgba(99,102,241,0.4); }
+    50%      { box-shadow: 0 0 50px rgba(99,102,241,0.7); }
+  }
+
+  .logo-text { display:flex; flex-direction:column; line-height:1.1; }
+  .logo-text span:first-child {
+    font-family:'Orbitron',monospace; font-size:14px; font-weight:700;
+    color: var(--primary); letter-spacing:1px;
+  }
+  .logo-text span:last-child {
+    font-size:10px; color: var(--text-secondary); letter-spacing:0.5px;
+  }
+
+  .nav-badge {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color:#fff; padding:7px 18px; border-radius:20px;
+    font-size:12px; font-weight:600; letter-spacing:0.5px;
+    box-shadow: 0 4px 18px rgba(99,102,241,0.35);
+  }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative; z-index:1;
+    min-height: 100vh;
+    display: flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align: center;
+    padding: 120px 20px 80px;
+  }
+
+  .hero-chapter-badge {
+    display: inline-flex; align-items:center; gap:10px;
+    background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(245,158,11,0.12));
+    border: 1px solid rgba(99,102,241,0.25);
+    border-radius: 16px; padding: 12px 28px;
+    margin-bottom: 24px;
+    animation: fadeInUp .8s ease .1s both;
+  }
+
+  .chapter-num {
+    font-family:'Orbitron',monospace; font-size:13px; color:var(--text-secondary);
+    letter-spacing:2px;
+  }
+  .chapter-sep { color: rgba(99,102,241,0.4); font-size:18px; }
+  .chapter-name {
+    font-family:'Orbitron',monospace; font-size:13px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    font-weight:700; letter-spacing:2px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items:center; gap:8px;
+    background: rgba(99,102,241,0.1);
+    border: 1px solid rgba(99,102,241,0.3);
+    border-radius: 30px;
+    padding: 8px 20px;
+    font-size: 13px; font-weight:600; color: var(--primary);
+    letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeInUp .8s ease .3s both;
+  }
+
+  .hero-title {
+    font-family:'Orbitron',monospace;
+    font-size: clamp(2.2rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    animation: fadeInUp .8s ease .5s both;
+  }
+
+  .hero-title .line1 { display:block; color: var(--text-primary); }
+  .hero-title .line2 {
+    display:block;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 50%, var(--pink) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 30px rgba(99,102,241,0.5));
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.15rem);
+    color: var(--text-secondary);
+    max-width: 700px; margin: 0 auto 40px;
+    animation: fadeInUp .8s ease .7s both;
+    line-height: 1.8;
+  }
+
+  .hero-stats {
+    display: flex; align-items:center; justify-content:center; gap:40px;
+    margin-bottom: 50px;
+    animation: fadeInUp .8s ease .9s both;
+    flex-wrap: wrap;
+  }
+
+  .stat-item { text-align:center; }
+  .stat-num {
+    font-family:'Orbitron',monospace; font-size:2rem; font-weight:900;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    display:block;
+  }
+  .stat-label { font-size:12px; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; }
+  .stat-div { width:1px; height:40px; background:rgba(99,102,241,0.2); }
+
+  .shimmer-line {
+    height:2px; width:100%;
+    background: linear-gradient(90deg, transparent, rgba(99,102,241,0.6), transparent);
+    background-size:200% 100%;
+    animation: shimmer 2.5s ease infinite;
+  }
+
+  @keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position:  200% 0; }
+  }
+
+  .scroll-indicator {
+    position:absolute; bottom:30px; left:50%; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    animation: fadeInUp 1s ease 1.4s both;
+    color: var(--text-muted); font-size:12px; letter-spacing:1px;
+  }
+
+  .scroll-arrow {
+    width:24px; height:24px; border-right:2px solid rgba(99,102,241,0.5);
+    border-bottom:2px solid rgba(99,102,241,0.5);
+    transform: rotate(45deg);
+    animation: scrollBounce 1.5s ease-in-out infinite;
+  }
+
+  @keyframes scrollBounce {
+    0%,100% { transform:rotate(45deg) translateY(0); opacity:0.5; }
+    50%      { transform:rotate(45deg) translateY(6px); opacity:1; }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity:0; transform:translateY(30px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* ── Section ── */
+  .section { position:relative; z-index:1; padding: 40px 20px 80px; }
+  .container { max-width:1200px; margin:0 auto; }
+  .section-header { text-align:center; margin-bottom:60px; }
+
+  .section-tag {
+    display:inline-block;
+    background: rgba(99,102,241,0.1);
+    border:1px solid rgba(99,102,241,0.3);
+    color: var(--primary); font-size:11px; font-weight:700;
+    letter-spacing:2px; text-transform:uppercase;
+    padding:6px 18px; border-radius:20px; margin-bottom:16px;
+  }
+
+  .section-title {
+    font-family:'Orbitron',monospace;
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    font-weight:800;
+    background: linear-gradient(135deg, var(--text-primary), var(--primary));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    margin-bottom:16px;
+  }
+
+  .section-desc { color:var(--text-secondary); max-width:600px; margin:0 auto; font-size:15px; }
+
+  /* ── Project Card ── */
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    transition: transform .4s cubic-bezier(.175,.885,.32,1.275), box-shadow .4s ease, border-color .4s ease;
+    margin-bottom: 70px;
+  }
+
+  .project-card::before {
+    content:'';
+    position:absolute; inset:0;
+    background: linear-gradient(135deg, rgba(99,102,241,0.03) 0%, transparent 50%);
+    z-index:0; pointer-events:none;
+  }
+
+  .project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 80px rgba(99,102,241,0.18), 0 0 0 1px rgba(99,102,241,0.25);
+    border-color: rgba(99,102,241,0.4);
+  }
+
+  .card-header {
+    position:relative; z-index:1;
+    padding: 40px 48px 28px;
+    display:flex; align-items:flex-start; justify-content:space-between;
+    gap:20px;
+    border-bottom: 1px solid rgba(99,102,241,0.1);
+    flex-wrap:wrap;
+  }
+
+  .card-header-left { display:flex; align-items:flex-start; gap:20px; flex:1; min-width:0; }
+
+  .project-icon-wrap {
+    width:72px; height:72px; border-radius:20px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    font-size:32px;
+    position:relative;
+    transition: transform .3s ease;
+  }
+
+  .project-card:hover .project-icon-wrap { transform: scale(1.1) rotate(5deg); }
+
+  .project-icon-wrap::after {
+    content:'';
+    position:absolute; inset:-1px;
+    border-radius:21px;
+    background: linear-gradient(135deg, rgba(99,102,241,0.4), transparent);
+    z-index:-1;
+  }
+
+  .project-info { flex:1; min-width:0; }
+
+  .project-num {
+    font-family:'Orbitron',monospace; font-size:11px; font-weight:700;
+    color:var(--text-muted); letter-spacing:2px; text-transform:uppercase;
+    margin-bottom:6px; display:block;
+  }
+
+  .project-title {
+    font-family:'Orbitron',monospace;
+    font-size: clamp(1.05rem, 2.5vw, 1.45rem);
+    font-weight:800; color:var(--text-primary);
+    margin-bottom:10px; line-height:1.25;
+  }
+
+  .project-tagline { font-size:14px; color:var(--text-secondary); line-height:1.5; }
+
+  .card-badges { display:flex; flex-wrap:wrap; gap:8px; align-self:flex-start; flex-shrink:0; }
+
+  .badge {
+    padding:5px 14px; border-radius:20px; font-size:11px; font-weight:600;
+    letter-spacing:0.5px; display:inline-flex; align-items:center; gap:5px;
+  }
+
+  .badge-level {
+    background: linear-gradient(135deg, rgba(16,185,129,0.2), rgba(16,185,129,0.1));
+    border:1px solid rgba(16,185,129,0.3); color:#10b981;
+  }
+
+  .badge-tech {
+    background: linear-gradient(135deg, rgba(14,165,233,0.2), rgba(14,165,233,0.1));
+    border:1px solid rgba(14,165,233,0.3); color:#0ea5e9;
+  }
+
+  .badge-type {
+    background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(99,102,241,0.1));
+    border:1px solid rgba(99,102,241,0.3); color:var(--primary);
+  }
+
+  .card-body { position:relative; z-index:1; padding: 36px 48px; }
+
+  .project-number-badge {
+    position:absolute; top:20px; right:20px;
+    width:50px; height:50px; border-radius:50%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Orbitron',monospace; font-size:15px; font-weight:900; color:#fff;
+    box-shadow: 0 4px 18px rgba(99,102,241,0.45);
+    z-index:2;
+  }
+
+  /* ── Overview ── */
+  .overview-text {
+    font-size:15px; color:var(--text-secondary); line-height:1.8;
+    margin-bottom:36px;
+    padding-left:16px;
+    border-left:3px solid rgba(99,102,241,0.4);
+  }
+
+  /* ── Features Grid ── */
+  .features-section { margin-bottom:36px; }
+
+  .features-label {
+    font-family:'Orbitron',monospace; font-size:11px; font-weight:700;
+    color:var(--primary); letter-spacing:2px; text-transform:uppercase;
+    margin-bottom:20px; display:flex; align-items:center; gap:10px;
+  }
+
+  .features-label::after {
+    content:''; flex:1; height:1px;
+    background: linear-gradient(90deg, rgba(99,102,241,0.3), transparent);
+  }
+
+  .features-grid {
+    display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap:12px;
+  }
+
+  .feature-item {
+    display:flex; align-items:flex-start; gap:12px;
+    padding:14px 16px; border-radius:12px;
+    background: rgba(255,255,255,0.02);
+    border:1px solid rgba(255,255,255,0.05);
+    transition: background .3s, border-color .3s, transform .3s;
+  }
+
+  .feature-item:hover {
+    background: rgba(99,102,241,0.06);
+    border-color: rgba(99,102,241,0.2);
+    transform: translateX(4px);
+  }
+
+  .feature-dot {
+    width:8px; height:8px; border-radius:50%;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    flex-shrink:0; margin-top:5px;
+    box-shadow: 0 0 8px rgba(99,102,241,0.5);
+  }
+
+  .feature-text { font-size:13.5px; color:var(--text-secondary); line-height:1.5; }
+  .feature-text strong { color:var(--text-primary); font-weight:600; }
+
+  /* ── Tech ── */
+  .tech-section { margin-bottom:36px; }
+  .tech-grid { display:flex; flex-wrap:wrap; gap:10px; }
+
+  .tech-pill {
+    display:inline-flex; align-items:center; gap:6px;
+    padding:8px 16px; border-radius:30px;
+    background: rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    font-size:12px; font-weight:500; color:var(--text-secondary);
+    transition: all .3s ease;
+  }
+
+  .tech-pill:hover {
+    background: rgba(99,102,241,0.1);
+    border-color: rgba(99,102,241,0.3);
+    color: var(--primary-light);
+    transform: translateY(-2px);
+  }
+
+  .tech-pill .ticon { font-size:16px; }
+
+  /* ── Pages ── */
+  .pages-section { margin-bottom:36px; }
+
+  .pages-grid {
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:10px;
+  }
+
+  .page-item {
+    display:flex; align-items:center; gap:10px;
+    padding:12px 14px; border-radius:10px;
+    background: rgba(245,158,11,0.04);
+    border:1px solid rgba(245,158,11,0.1);
+    font-size:13px; color:var(--text-secondary);
+    transition: all .3s ease;
+  }
+
+  .page-item:hover {
+    background: rgba(245,158,11,0.1);
+    border-color: rgba(245,158,11,0.3);
+    color: #fcd34d;
+    transform: scale(1.02);
+  }
+
+  .page-icon { font-size:15px; }
+
+  /* ── Timeline ── */
+  .timeline-section { margin-bottom:36px; }
+
+  .timeline { display:flex; gap:0; overflow:hidden; border-radius:14px; }
+
+  .timeline-phase {
+    flex:1; padding:20px 14px; text-align:center;
+    background: rgba(255,255,255,0.02);
+    border:1px solid rgba(255,255,255,0.05);
+    border-right:none; position:relative;
+    transition: background .3s;
+  }
+
+  .timeline-phase:last-child { border-right:1px solid rgba(255,255,255,0.05); border-radius:0 14px 14px 0; }
+  .timeline-phase:first-child { border-radius:14px 0 0 14px; }
+  .timeline-phase:hover { background: rgba(99,102,241,0.06); }
+
+  .phase-num {
+    font-family:'Orbitron',monospace; font-size:10px; color:var(--primary);
+    font-weight:700; letter-spacing:1px; display:block; margin-bottom:6px;
+  }
+  .phase-name { font-size:12px; font-weight:600; color:var(--text-primary); display:block; margin-bottom:4px; }
+  .phase-weeks { font-size:11px; color:var(--text-muted); }
+
+  /* ── Card Footer ── */
+  .card-footer {
+    position:relative; z-index:1;
+    padding:24px 48px;
+    background: rgba(99,102,241,0.04);
+    border-top:1px solid rgba(99,102,241,0.1);
+    display:flex; align-items:center; justify-content:space-between;
+    gap:20px; flex-wrap:wrap;
+  }
+
+  .footer-meta { display:flex; align-items:center; gap:24px; flex-wrap:wrap; }
+  .meta-item { display:flex; align-items:center; gap:8px; }
+  .meta-icon { font-size:16px; }
+  .meta-label { font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; }
+  .meta-val { font-size:13px; font-weight:600; color:var(--text-primary); display:block; }
+
+  .cta-btn {
+    display:inline-flex; align-items:center; gap:8px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color:#fff; padding:12px 28px; border-radius:30px;
+    font-size:13px; font-weight:700; text-decoration:none;
+    letter-spacing:0.5px;
+    box-shadow: 0 8px 25px rgba(99,102,241,0.35);
+    transition: transform .3s, box-shadow .3s;
+    white-space:nowrap;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(99,102,241,0.5);
+  }
+
+  /* ── Company Section ── */
+  .company-section {
+    position:relative; z-index:1;
+    padding: 80px 20px;
+    background: linear-gradient(135deg, rgba(99,102,241,0.05) 0%, rgba(245,158,11,0.03) 100%);
+    border-top:1px solid rgba(99,102,241,0.1);
+    border-bottom:1px solid rgba(99,102,241,0.1);
+  }
+
+  .company-card {
+    max-width:900px; margin:0 auto;
+    background: rgba(20,20,42,0.85);
+    border:1px solid rgba(99,102,241,0.2);
+    border-radius:28px; padding:48px;
+    text-align:center;
+    backdrop-filter:blur(20px);
+    position:relative; overflow:hidden;
+  }
+
+  .company-card::before {
+    content:'';
+    position:absolute; top:-50%; left:50%; transform:translateX(-50%);
+    width:400px; height:200px;
+    background: radial-gradient(ellipse, rgba(99,102,241,0.1) 0%, transparent 70%);
+    pointer-events:none;
+  }
+
+  .company-logo-big {
+    width:90px; height:90px; border-radius:24px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    display:flex; align-items:center; justify-content:center;
+    font-size:40px; margin:0 auto 24px;
+    box-shadow: 0 0 50px rgba(99,102,241,0.4);
+    animation: logoPulse 3s ease-in-out infinite;
+  }
+
+  .company-name {
+    font-family:'Orbitron',monospace; font-size:clamp(1.2rem,3vw,1.8rem);
+    font-weight:900; color:var(--text-primary); margin-bottom:8px;
+  }
+
+  .company-tagline { font-size:14px; color:var(--text-muted); margin-bottom:36px; }
+
+  .contact-grid {
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:16px;
+    margin-bottom:32px;
+  }
+
+  .contact-item {
+    display:flex; align-items:center; gap:12px;
+    padding:16px 20px; border-radius:14px;
+    background: rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    text-decoration:none;
+    transition: all .3s ease;
+    text-align:left;
+  }
+
+  .contact-item:hover {
+    background: rgba(99,102,241,0.1);
+    border-color: rgba(99,102,241,0.3);
+    transform: translateY(-3px);
+  }
+
+  .contact-icon {
+    width:42px; height:42px; border-radius:12px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    display:flex; align-items:center; justify-content:center;
+    font-size:18px; flex-shrink:0;
+  }
+
+  .contact-info { overflow:hidden; }
+  .contact-type { font-size:10px; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; display:block; }
+  .contact-val { font-size:13px; font-weight:600; color:var(--text-primary); display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+  .team-row {
+    display:flex; align-items:center; justify-content:center; gap:32px;
+    flex-wrap:wrap;
+  }
+
+  .team-member { display:flex; align-items:center; gap:10px; }
+
+  .member-avatar {
+    width:48px; height:48px; border-radius:50%;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    display:flex; align-items:center; justify-content:center;
+    font-size:20px;
+    border:2px solid rgba(99,102,241,0.3);
+  }
+
+  .member-name { font-size:13px; font-weight:700; color:var(--text-primary); display:block; }
+  .member-role { font-size:11px; color:var(--text-muted); }
+  .team-sep { width:1px; height:40px; background:rgba(99,102,241,0.2); }
+
+  /* ── Footer ── */
+  footer {
+    position:relative; z-index:1;
+    padding:30px 20px; text-align:center;
+    background: rgba(10,10,20,0.9);
+    border-top:1px solid rgba(255,255,255,0.05);
+  }
+
+  .footer-text { font-size:13px; color:var(--text-muted); }
+  .footer-text span { color:var(--primary); font-weight:600; }
+
+  /* ── Back to Top ── */
+  .back-to-top {
+    position:fixed; bottom:30px; right:30px; z-index:900;
+    width:50px; height:50px; border-radius:50%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    display:flex; align-items:center; justify-content:center;
+    font-size:22px; color:#fff;
+    box-shadow: 0 8px 25px rgba(99,102,241,0.4);
+    opacity:0; visibility:hidden;
+    transition: all .3s ease;
+    border:none; cursor:pointer;
+  }
+
+  .back-to-top.show { opacity:1; visibility:visible; }
+
+  .back-to-top:hover {
+    transform: translateY(-4px) scale(1.08);
+    box-shadow: 0 14px 40px rgba(99,102,241,0.6);
+  }
+
+  /* ── Reveal ── */
+  .reveal {
+    opacity:0; transform:translateY(40px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  /* ── Divider ── */
+  .section-divider {
+    max-width:300px; margin:0 auto 60px; height:1px;
+    background: linear-gradient(90deg, transparent, rgba(99,102,241,0.3), transparent);
+  }
+
+  /* ── Mobile ── */
+  @media (max-width: 768px) {
+    .main-nav { padding:12px 20px; }
+    .hero { padding:100px 16px 60px; }
+    .hero-stats { gap:20px; }
+    .card-header { padding:24px 20px 20px; }
+    .card-body { padding:24px 20px; }
+    .card-footer { padding:20px 20px; }
+    .features-grid { grid-template-columns:1fr; }
+    .timeline { flex-direction:column; }
+    .timeline-phase { border-right:1px solid rgba(255,255,255,0.05) !important; border-bottom:none; border-radius:0 !important; }
+    .timeline-phase:first-child { border-radius:14px 14px 0 0 !important; }
+    .timeline-phase:last-child { border-radius:0 0 14px 14px !important; border-bottom:1px solid rgba(255,255,255,0.05) !important; }
+    .company-card { padding:28px 18px; }
+    .pages-grid { grid-template-columns:1fr 1fr; }
+    .card-header-left { flex-direction:column; }
+    .back-to-top { bottom:20px; right:20px; width:44px; height:44px; font-size:18px; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-title { font-size:1.8rem; }
+    .pages-grid { grid-template-columns:1fr; }
+    .footer-meta { gap:14px; }
+    .nav-badge { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- BG -->
+<div class="bg-canvas"></div>
+<div class="bg-grid"></div>
+<div class="floating-orb orb1"></div>
+<div class="floating-orb orb2"></div>
+<div class="floating-orb orb3"></div>
+
+<!-- Particles -->
+<div class="particle" style="left:10%;animation-duration:18s;animation-delay:0s;width:2px;height:2px;"></div>
+<div class="particle" style="left:25%;animation-duration:22s;animation-delay:3s;"></div>
+<div class="particle" style="left:45%;animation-duration:16s;animation-delay:7s;width:4px;height:4px;"></div>
+<div class="particle" style="left:65%;animation-duration:20s;animation-delay:2s;"></div>
+<div class="particle" style="left:80%;animation-duration:24s;animation-delay:5s;width:2px;height:2px;"></div>
+<div class="particle" style="left:92%;animation-duration:19s;animation-delay:8s;"></div>
+
+<!-- Navbar -->
+<nav class="main-nav">
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">🔷</div>
+    <div class="logo-text">
+      <span>MR SOLVER</span>
+      <span>Tech & IT Learning Hub</span>
+    </div>
+  </a>
+  <div class="nav-badge">Chapter 4 • Business</div>
+</nav>
+
+<!-- Back to Top -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-chapter-badge">
+    <span class="chapter-num">CHAPTER 04</span>
+    <span class="chapter-sep">◆</span>
+    <span class="chapter-name">BUSINESS</span>
+  </div>
+
+  <div class="hero-eyebrow">
+    <span>💼</span>
+    Final Year Project Proposals
+  </div>
+
+  <h1 class="hero-title">
+    <span class="line1">Business</span>
+    <span class="line2">Project Catalog</span>
+  </h1>
+
+  <p class="hero-subtitle">
+    Eight powerful business management project proposals for Computer Science final year students — covering employee management, inventory, CRM, billing, and helpdesk systems with basic to mid-level features.
+  </p>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">8</span>
+      <span class="stat-label">Projects</span>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat-item">
+      <span class="stat-num">4–8</span>
+      <span class="stat-label">Weeks Each</span>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat-item">
+      <span class="stat-num">Mid</span>
+      <span class="stat-label">Level</span>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat-item">
+      <span class="stat-num">MERN</span>
+      <span class="stat-label">Stack</span>
+    </div>
+  </div>
+
+  <div class="shimmer-line" style="max-width:400px;"></div>
+
+  <div class="scroll-indicator">
+    <span>EXPLORE PROJECTS</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     PROJECT 1 — Employee Management System
+═══════════════════════════════════════════════ -->
+<section class="section" id="p1">
+  <div class="container">
+    <div class="project-card reveal">
+      <div class="project-number-badge">01</div>
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="project-icon-wrap" style="background:linear-gradient(135deg,rgba(99,102,241,0.2),rgba(79,70,229,0.1));">👨‍💼</div>
+          <div class="project-info">
+            <span class="project-num">Chapter 04 › Project 01</span>
+            <h2 class="project-title">Employee Management System</h2>
+            <p class="project-tagline">A comprehensive system for organizations to manage employee records, departments, attendance, and performance tracking all in one dashboard.</p>
+          </div>
+        </div>
+        <div class="card-badges">
+          <span class="badge badge-level">⚡ Basic–Mid Level</span>
+          <span class="badge badge-tech">MERN Stack</span>
+          <span class="badge badge-type">💼 Business</span>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="overview-text">
+          The Employee Management System allows HR administrators to add, edit, and manage employee profiles including personal details, department, designation, salary information, and joining date. It includes role-based access where admins manage everything while employees can view their own profiles and attendance. The system provides department-wise filtering, employee search, and basic reporting — ideal for demonstrating CRUD mastery and dashboard design.
+        </div>
+
+        <div class="features-section">
+          <div class="features-label">🔑 Core Features</div>
+          <div class="features-grid">
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Employee CRUD</strong> – Add, edit, view, and delete employee records with profile photo upload</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Department Management</strong> – Create departments and assign employees to them</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Role-Based Access</strong> – Admin manages all data; employees view their own profile only</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Search & Filter</strong> – Search employees by name, department, designation, or status</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Attendance Tracking</strong> – Mark daily attendance (Present/Absent/Leave) for each employee</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Leave Management</strong> – Employees apply for leave; admin approves/rejects requests</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Dashboard Overview</strong> – Total employees, departments, today's attendance stats, new joins</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Employee Profile</strong> – Detailed view with personal info, salary, department, joining date</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Salary Info Display</strong> – Basic salary details stored per employee record</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Export to CSV</strong> – Download employee list as CSV file for offline reporting</div></div>
+          </div>
+        </div>
+
+        <div class="tech-section">
+          <div class="features-label">🛠️ Technology Stack</div>
+          <div class="tech-grid">
+            <div class="tech-pill"><span class="ticon">⚛️</span> React.js</div>
+            <div class="tech-pill"><span class="ticon">🟢</span> Node.js + Express</div>
+            <div class="tech-pill"><span class="ticon">🍃</span> MongoDB + Mongoose</div>
+            <div class="tech-pill"><span class="ticon">🔐</span> JWT Auth</div>
+            <div class="tech-pill"><span class="ticon">🖼️</span> Multer (Photo Upload)</div>
+            <div class="tech-pill"><span class="ticon">🎨</span> Tailwind CSS</div>
+            <div class="tech-pill"><span class="ticon">📊</span> Recharts</div>
+            <div class="tech-pill"><span class="ticon">📦</span> React Context API</div>
+          </div>
+        </div>
+
+        <div class="pages-section">
+          <div class="features-label">📄 Key Pages / Modules</div>
+          <div class="pages-grid">
+            <div class="page-item"><span class="page-icon">📊</span> Admin Dashboard</div>
+            <div class="page-item"><span class="page-icon">👥</span> Employee List</div>
+            <div class="page-item"><span class="page-icon">➕</span> Add / Edit Employee</div>
+            <div class="page-item"><span class="page-icon">👤</span> Employee Profile</div>
+            <div class="page-item"><span class="page-icon">🏢</span> Department Manager</div>
+            <div class="page-item"><span class="page-icon">📅</span> Attendance Page</div>
+            <div class="page-item"><span class="page-icon">📝</span> Leave Requests</div>
+            <div class="page-item"><span class="page-icon">🔐</span> Login Page</div>
+          </div>
+        </div>
+
+        <div class="timeline-section">
+          <div class="features-label">📅 Development Timeline</div>
+          <div class="timeline">
+            <div class="timeline-phase"><span class="phase-num">PHASE 01</span><span class="phase-name">Auth & Setup</span><span class="phase-weeks">Week 1</span></div>
+            <div class="timeline-phase"><span class="phase-num">PHASE 02</span><span class="phase-name">Employee CRUD</span><span class="phase-weeks">Week 2–3</span></div>
+            <div class="timeline-phase"><span class="phase-num">PHASE 03</span><span class="phase-name">Attendance & Leave</span><span class="phase-weeks">Week 4</span></div>
+            <div class="timeline-phase"><span class="phase-num">PHASE 04</span><span class="phase-name">Dashboard & Deploy</span><span class="phase-weeks">Week 5</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <div class="footer-meta">
+          <div class="meta-item"><span class="meta-icon">⏱️</span><div><span class="meta-label">Duration</span><span class="meta-val">5 Weeks</span></div></div>
+          <div class="meta-item"><span class="meta-icon">📊</span><div><span class="meta-label">Difficulty</span><span class="meta-val">Basic → Mid</span></div></div>
+          <div class="meta-item"><span class="meta-icon">👥</span><div><span class="meta-label">Team Size</span><span class="meta-val">1–2 Students</span></div></div>
+        </div>
+        <a href="mailto:mrsolverlearninghub@gmail.com?subject=Employee Management System Project" class="cta-btn">Get This Project →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     PROJECT 2 — Inventory Management System
+═══════════════════════════════════════════════ -->
+<section class="section" id="p2">
+  <div class="container">
+    <div class="project-card reveal">
+      <div class="project-number-badge">02</div>
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="project-icon-wrap" style="background:linear-gradient(135deg,rgba(16,185,129,0.2),rgba(5,150,105,0.1));">📦</div>
+          <div class="project-info">
+            <span class="project-num">Chapter 04 › Project 02</span>
+            <h2 class="project-title">Inventory Management System</h2>
+            <p class="project-tagline">A stock tracking system for businesses to manage products, monitor stock levels, track suppliers, and get low-stock alerts in real time.</p>
+          </div>
+        </div>
+        <div class="card-badges">
+          <span class="badge badge-level">⚡ Basic–Mid Level</span>
+          <span class="badge badge-tech">MERN Stack</span>
+          <span class="badge badge-type">📦 Inventory</span>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="overview-text">
+          The Inventory Management System helps businesses keep track of stock in real time. Admins can add products with SKU numbers, manage categories, record stock-in and stock-out transactions, and receive low-stock alerts. It includes a clean dashboard with charts showing stock overview, top products, and recent transactions. This project is great for demonstrating data management and real-time state tracking.
+        </div>
+
+        <div class="features-section">
+          <div class="features-label">🔑 Core Features</div>
+          <div class="features-grid">
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Product Management</strong> – Add products with name, SKU, category, quantity, price, and image</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Stock In / Stock Out</strong> – Record incoming and outgoing stock with date and notes</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Low Stock Alerts</strong> – Auto-highlight products below minimum stock threshold</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Category Management</strong> – Organize products by categories (Electronics, Food, Tools, etc.)</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Supplier Records</strong> – Store supplier name, contact, and associated products</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Transaction History</strong> – Full log of all stock movements with date stamps</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Dashboard Analytics</strong> – Charts showing total stock value, category distribution, recent activity</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Search & Filter</strong> – Find products by name, SKU, category, or stock status</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Export Reports</strong> – Download inventory report as CSV for offline use</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>User Auth</strong> – Secure login for admin users with JWT tokens</div></div>
+          </div>
+        </div>
+
+        <div class="tech-section">
+          <div class="features-label">🛠️ Technology Stack</div>
+          <div class="tech-grid">
+            <div class="tech-pill"><span class="ticon">⚛️</span> React.js</div>
+            <div class="tech-pill"><span class="ticon">🟢</span> Node.js + Express</div>
+            <div class="tech-pill"><span class="ticon">🍃</span> MongoDB</div>
+            <div class="tech-pill"><span class="ticon">🔐</span> JWT Auth</div>
+            <div class="tech-pill"><span class="ticon">🎨</span> Tailwind CSS</div>
+            <div class="tech-pill"><span class="ticon">📊</span> Recharts / Chart.js</div>
+            <div class="tech-pill"><span class="ticon">📦</span> Redux Toolkit</div>
+            <div class="tech-pill"><span class="ticon">🖼️</span> Cloudinary</div>
+          </div>
+        </div>
+
+        <div class="pages-section">
+          <div class="features-label">📄 Key Pages / Modules</div>
+          <div class="pages-grid">
+            <div class="page-item"><span class="page-icon">📊</span> Dashboard Overview</div>
+            <div class="page-item"><span class="page-icon">📦</span> Product List</div>
+            <div class="page-item"><span class="page-icon">➕</span> Add / Edit Product</div>
+            <div class="page-item"><span class="page-icon">📥</span> Stock In Page</div>
+            <div class="page-item"><span class="page-icon">📤</span> Stock Out Page</div>
+            <div class="page-item"><span class="page-icon">⚠️</span> Low Stock Alerts</div>
+            <div class="page-item"><span class="page-icon">🏷️</span> Category Manager</div>
+            <div class="page-item"><span class="page-icon">🤝</span> Supplier Records</div>
+            <div class="page-item"><span class="page-icon">📜</span> Transaction History</div>
+            <div class="page-item"><span class="page-icon">🔐</span> Login Page</div>
+          </div>
+        </div>
+
+        <div class="timeline-section">
+          <div class="features-label">📅 Development Timeline</div>
+          <div class="timeline">
+            <div class="timeline-phase"><span class="phase-num">PHASE 01</span><span class="phase-name">Auth & Products</span><span class="phase-weeks">Week 1–2</span></div>
+            <div class="timeline-phase"><span class="phase-num">PHASE 02</span><span class="phase-name">Stock Tracking</span><span class="phase-weeks">Week 3</span></div>
+            <div class="timeline-phase"><span class="phase-num">PHASE 03</span><span class="phase-name">Suppliers & Alerts</span><span class="phase-weeks">Week 4</span></div>
+            <div class="timeline-phase"><span class="phase-num">PHASE 04</span><span class="phase-name">Dashboard & Deploy</span><span class="phase-weeks">Week 5–6</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <div class="footer-meta">
+          <div class="meta-item"><span class="meta-icon">⏱️</span><div><span class="meta-label">Duration</span><span class="meta-val">6 Weeks</span></div></div>
+          <div class="meta-item"><span class="meta-icon">📊</span><div><span class="meta-label">Difficulty</span><span class="meta-val">Basic → Mid</span></div></div>
+          <div class="meta-item"><span class="meta-icon">👥</span><div><span class="meta-label">Team Size</span><span class="meta-val">1–2 Students</span></div></div>
+        </div>
+        <a href="mailto:mrsolverlearninghub@gmail.com?subject=Inventory Management System Project" class="cta-btn">Get This Project →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     PROJECT 3 — Point of Sale (POS) System
+═══════════════════════════════════════════════ -->
+<section class="section" id="p3">
+  <div class="container">
+    <div class="project-card reveal">
+      <div class="project-number-badge">03</div>
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="project-icon-wrap" style="background:linear-gradient(135deg,rgba(245,158,11,0.2),rgba(217,119,6,0.1));">🏷️</div>
+          <div class="project-info">
+            <span class="project-num">Chapter 04 › Project 03</span>
+            <h2 class="project-title">Point of Sale (POS) System</h2>
+            <p class="project-tagline">A retail billing system where cashiers can quickly scan products, generate bills, manage customers, and view daily sales reports in a clean interface.</p>
+          </div>
+        </div>
+        <div class="card-badges">
+          <span class="badge badge-level">⚡ Mid Level</span>
+          <span class="badge badge-tech">MERN Stack</span>
+          <span class="badge badge-type">🏷️ POS</span>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="overview-text">
+          The POS System is a web-based billing interface designed for retail shops. Cashiers search or browse products, add them to a sale cart, apply discounts if needed, and generate a receipt/bill. The system tracks daily sales, maintains customer records, and allows admin users to manage product pricing and view sales analytics. It demonstrates real-time cart calculation, receipt generation, and clean transactional UI design.
+        </div>
+
+        <div class="features-section">
+          <div class="features-label">🔑 Core Features</div>
+          <div class="features-grid">
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Quick Product Search</strong> – Search products by name or barcode number for fast billing</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Sale Cart</strong> – Add items to billing cart, adjust quantity, see live total calculation</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Discount & Tax</strong> – Apply percentage or flat discount; auto-calculate tax on total</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Receipt Generation</strong> – Generate printable receipt with items, prices, total, date, and bill number</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Customer Management</strong> – Store customer name and phone for bill records</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Product Management</strong> – Admin adds/edits products with name, price, stock, and category</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Daily Sales Report</strong> – View total sales, number of bills, and revenue for the day</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Sales History</strong> – Browse all past bills with date filter and customer lookup</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Cashier & Admin Roles</strong> – Cashier handles billing; Admin manages products and views reports</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Stock Auto-Deduction</strong> – Product stock reduces automatically when a sale is completed</div></div>
+          </div>
+        </div>
+
+        <div class="tech-section">
+          <div class="features-label">🛠️ Technology Stack</div>
+          <div class="tech-grid">
+            <div class="tech-pill"><span class="ticon">⚛️</span> React.js</div>
+            <div class="tech-pill"><span class="ticon">🟢</span> Node.js + Express</div>
+            <div class="tech-pill"><span class="ticon">🍃</span> MongoDB</div>
+            <div class="tech-pill"><span class="ticon">🔐</span> JWT Role Auth</div>
+            <div class="tech-pill"><span class="ticon">🎨</span> Tailwind CSS</div>
+            <div class="tech-pill"><span class="ticon">🖨️</span> React-to-Print</div>
+            <div class="tech-pill"><span class="ticon">📊</span> Recharts</div>
+            <div class="tech-pill"><span class="ticon">📦</span> Context API</div>
+          </div>
+        </div>
+
+        <div class="pages-section">
+          <div class="features-label">📄 Key Pages / Modules</div>
+          <div class="pages-grid">
+            <div class="page-item"><span class="page-icon">🏷️</span> Billing / POS Screen</div>
+            <div class="page-item"><span class="page-icon">🧾</span> Receipt Preview</div>
+            <div class="page-item"><span class="page-icon">📦</span> Product Manager</div>
+            <div class="page-item"><span class="page-icon">👤</span> Customer Records</div>
+            <div class="page-item"><span class="page-icon">📊</span> Sales Dashboard</div>
+            <div class="page-item"><span class="page-icon">📜</span> Sales History</div>
+            <div class="page-item"><span class="page-icon">🏷️</span> Category Manager</div>
+            <div class="page-item"><span class="page-icon">🔐</span> Login Page</div>
+          </div>
+        </div>
+
+        <div class="timeline-section">
+          <div class="features-label">📅 Development Timeline</div>
+          <div class="timeline">
+            <div class="timeline-phase"><span class="phase-num">PHASE 01</span><span class="phase-name">Auth & Products</span><span class="phase-weeks">Week 1</span></div>
+            <div class="timeline-phase"><span class="phase-num">PHASE 02</span><span class="phase-name">POS Billing UI</span><span class="phase-weeks">Week 2–3</span></div>
+            <div class="timeline-phase"><span class="phase-num">PHASE 03</span><span class="phase-name">Receipts & Sales</span><span class="phase-weeks">Week 4–5</span></div>
+            <div class="timeline-phase"><span class="phase-num">PHASE 04</span><span class="phase-name">Reports & Deploy</span><span class="phase-weeks">Week 6</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <div class="footer-meta">
+          <div class="meta-item"><span class="meta-icon">⏱️</span><div><span class="meta-label">Duration</span><span class="meta-val">6 Weeks</span></div></div>
+          <div class="meta-item"><span class="meta-icon">📊</span><div><span class="meta-label">Difficulty</span><span class="meta-val">Mid Level</span></div></div>
+          <div class="meta-item"><span class="meta-icon">👥</span><div><span class="meta-label">Team Size</span><span class="meta-val">1–3 Students</span></div></div>
+        </div>
+        <a href="mailto:mrsolverlearninghub@gmail.com?subject=Point of Sale (POS) System Project" class="cta-btn">Get This Project →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     PROJECT 4 — Customer Relationship Management (CRM)
+═══════════════════════════════════════════════ -->
+<section class="section" id="p4">
+  <div class="container">
+    <div class="project-card reveal">
+      <div class="project-number-badge">04</div>
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="project-icon-wrap" style="background:linear-gradient(135deg,rgba(14,165,233,0.2),rgba(2,132,199,0.1));">🤝</div>
+          <div class="project-info">
+            <span class="project-num">Chapter 04 › Project 04</span>
+            <h2 class="project-title">Customer Relationship Management (CRM)</h2>
+            <p class="project-tagline">A system to manage leads, contacts, customer interactions, and sales pipeline — helping businesses organize relationships and track deals efficiently.</p>
+          </div>
+        </div>
+        <div class="card-badges">
+          <span class="badge badge-level">⚡ Mid Level</span>
+          <span class="badge badge-tech">MERN Stack</span>
+          <span class="badge badge-type">🤝 CRM</span>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="overview-text">
+          The CRM system helps small businesses manage customer relationships. Users can add leads, track their status through a sales pipeline (New → Contacted → Negotiation → Won/Lost), log interaction notes, and maintain a contact database. The admin dashboard shows pipeline overview, recent activities, and conversion stats. It demonstrates workflow management, status tracking, and multi-entity relationships in a database.
+        </div>
+
+        <div class="features-section">
+          <div class="features-label">🔑 Core Features</div>
+          <div class="features-grid">
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Lead Management</strong> – Add new leads with name, email, phone, source, and assigned status</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Sales Pipeline</strong> – Drag or update lead stages: New → Contacted → Proposal → Won/Lost</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Contact Database</strong> – Maintain a searchable list of all contacts and customers</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Interaction Notes</strong> – Log call notes, meeting notes, and email follow-ups per lead</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Task Reminders</strong> – Create follow-up tasks with due dates linked to leads</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Dashboard Analytics</strong> – Pipeline overview chart, conversion rate, leads by source</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Customer History</strong> – Full timeline of interactions for each customer/lead</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Search & Filters</strong> – Filter leads by stage, date, source, or assigned user</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Multi-User Access</strong> – Team members can be assigned leads and manage their own pipelines</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Activity Log</strong> – Recent activities feed showing latest lead updates and notes</div></div>
+          </div>
+        </div>
+
+        <div class="tech-section">
+          <div class="features-label">🛠️ Technology Stack</div>
+          <div class="tech-grid">
+            <div class="tech-pill"><span class="ticon">⚛️</span> React.js</div>
+            <div class="tech-pill"><span class="ticon">🟢</span> Node.js + Express</div>
+            <div class="tech-pill"><span class="ticon">🍃</span> MongoDB</div>
+            <div class="tech-pill"><span class="ticon">🔐</span> JWT Auth</div>
+            <div class="tech-pill"><span class="ticon">🎨</span> Tailwind CSS</div>
+            <div class="tech-pill"><span class="ticon">📊</span> Recharts</div>
+            <div class="tech-pill"><span class="ticon">📦</span> Redux Toolkit</div>
+            <div class="tech-pill"><span class="ticon">🔗</span> Axios</div>
+          </div>
+        </div>
+
+        <div class="pages-section">
+          <div class="features-label">📄 Key Pages / Modules</div>
+          <div class="pages-grid">
+            <div class="page-item"><span class="page-icon">📊</span> CRM Dashboard</div>
+            <div class="page-item"><span class="page-icon">🎯</span> Leads List</div>
+            <div class="page-item"><span class="page-icon">➕</span> Add / Edit Lead</div>
+            <div class="page-item"><span class="page-icon">📋</span> Pipeline View</div>
+            <div class="page-item"><span class="page-icon">👥</span> Contact Database</div>
+            <div class="page-item"><span class="page-icon">📝</span> Interaction Notes</div>
+            <div class="page-item"><span class="page-icon">⏰</span> Follow-up Tasks</div>
+            <div class="page-item"><span class="page-icon">📈</span> Reports Page</div>
+          </div>
+        </div>
+
+        <div class="timeline-section">
+          <div class="features-label">📅 Development Timeline</div>
+          <div class="timeline">
+            <div class="timeline-phase"><span class="phase-num">PHASE 01</span><span class="phase-name">Auth & Contacts</span><span class="phase-weeks">Week 1</span></div>
+            <div class="timeline-phase"><span class="phase-num">PHASE 02</span><span class="phase-name">Leads & Pipeline</span><span class="phase-weeks">Week 2–3</span></div>
+            <div class="timeline-phase"><span class="phase-num">PHASE 03</span><span class="phase-name">Notes & Tasks</span><span class="phase-weeks">Week 4–5</span></div>
+            <div class="timeline-phase"><span class="phase-num">PHASE 04</span><span class="phase-name">Dashboard & Deploy</span><span class="phase-weeks">Week 6–7</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <div class="footer-meta">
+          <div class="meta-item"><span class="meta-icon">⏱️</span><div><span class="meta-label">Duration</span><span class="meta-val">7 Weeks</span></div></div>
+          <div class="meta-item"><span class="meta-icon">📊</span><div><span class="meta-label">Difficulty</span><span class="meta-val">Mid Level</span></div></div>
+          <div class="meta-item"><span class="meta-icon">👥</span><div><span class="meta-label">Team Size</span><span class="meta-val">1–3 Students</span></div></div>
+        </div>
+        <a href="mailto:mrsolverlearninghub@gmail.com?subject=CRM System Project" class="cta-btn">Get This Project →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     PROJECT 5 — Payroll Management System
+═══════════════════════════════════════════════ -->
+<section class="section" id="p5">
+  <div class="container">
+    <div class="project-card reveal">
+      <div class="project-number-badge">05</div>
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="project-icon-wrap" style="background:linear-gradient(135deg,rgba(236,72,153,0.2),rgba(190,24,93,0.1));">💰</div>
+          <div class="project-info">
+            <span class="project-num">Chapter 04 › Project 05</span>
+            <h2 class="project-title">Payroll Management System</h2>
+            <p class="project-tagline">An automated payroll system to calculate employee salaries, manage deductions, generate payslips, and maintain monthly salary records for the organization.</p>
+          </div>
+        </div>
+        <div class="card-badges">
+          <span class="badge badge-level">⚡ Mid Level</span>
+          <span class="badge badge-tech">MERN Stack</span>
+          <span class="badge badge-type">💰 Payroll</span>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="overview-text">
+          The Payroll Management System automates monthly salary processing. Admin adds employees with their base salary, allowances, and deduction rules. Each month, the system calculates net pay based on attendance, generates payslips, and maintains payment history. Employees can log in to view their own payslips. This project covers formula-based calculations, PDF generation, and financial record management.
+        </div>
+
+        <div class="features-section">
+          <div class="features-label">🔑 Core Features</div>
+          <div class="features-grid">
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Employee Salary Setup</strong> – Set base salary, house allowance, medical, transport for each employee</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Deduction Rules</strong> – Configure tax percentage, late deductions, loan deductions per employee</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Monthly Salary Calculation</strong> – Auto-calculate gross pay, total deductions, and net pay</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Payslip Generation</strong> – Generate detailed payslip for each employee with breakdown</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Payslip PDF Download</strong> – Download payslip as PDF for printing or sharing</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Payment History</strong> – Full monthly payment records for each employee</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Employee Self-View</strong> – Employees log in and view their own payslips and salary history</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Attendance Integration</strong> – Link attendance data to calculate salary based on working days</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Dashboard Summary</strong> – Total payroll cost, department-wise breakdown, pending payments</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Bulk Processing</strong> – Run payroll for all employees at once for a given month</div></div>
+          </div>
+        </div>
+
+        <div class="tech-section">
+          <div class="features-label">🛠️ Technology Stack</div>
+          <div class="tech-grid">
+            <div class="tech-pill"><span class="ticon">⚛️</span> React.js</div>
+            <div class="tech-pill"><span class="ticon">🟢</span> Node.js + Express</div>
+            <div class="tech-pill"><span class="ticon">🍃</span> MongoDB</div>
+            <div class="tech-pill"><span class="ticon">🔐</span> JWT Role Auth</div>
+            <div class="tech-pill"><span class="ticon">🎨</span> Tailwind CSS</div>
+            <div class="tech-pill"><span class="ticon">📄</span> jsPDF / React-PDF</div>
+            <div class="tech-pill"><span class="ticon">📊</span> Recharts</div>
+            <div class="tech-pill"><span class="ticon">📦</span> Context API</div>
+          </div>
+        </div>
+
+        <div class="pages-section">
+          <div class="features-label">📄 Key Pages / Modules</div>
+          <div class="pages-grid">
+            <div class="page-item"><span class="page-icon">📊</span> Payroll Dashboard</div>
+            <div class="page-item"><span class="page-icon">👥</span> Employee Salary Setup</div>
+            <div class="page-item"><span class="page-icon">🧮</span> Run Monthly Payroll</div>
+            <div class="page-item"><span class="page-icon">🧾</span> Payslip View</div>
+            <div class="page-item"><span class="page-icon">📄</span> PDF Download</div>
+            <div class="page-item"><span class="page-icon">📜</span> Payment History</div>
+            <div class="page-item"><span class="page-icon">👤</span> Employee Self-Portal</div>
+            <div class="page-item"><span class="page-icon">🔐</span> Login Page</div>
+          </div>
+        </div>
+
+        <div class="timeline-section">
+          <div class="features-label">📅 Development Timeline</div>
+          <div class="timeline">
+            <div class="timeline-phase"><span class="phase-num">PHASE 01</span><span class="phase-name">Auth & Employees</span><span class="phase-weeks">Week 1</span></div>
+            <div class="timeline-phase"><span class="phase-num">PHASE 02</span><span class="phase-name">Salary & Deductions</span><span class="phase-weeks">Week 2–3</span></div>
+            <div class="timeline-phase"><span class="phase-num">PHASE 03</span><span class="phase-name">Payslips & PDF</span><span class="phase-weeks">Week 4–5</span></div>
+            <div class="timeline-phase"><span class="phase-num">PHASE 04</span><span class="phase-name">Dashboard & Deploy</span><span class="phase-weeks">Week 6</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <div class="footer-meta">
+          <div class="meta-item"><span class="meta-icon">⏱️</span><div><span class="meta-label">Duration</span><span class="meta-val">6 Weeks</span></div></div>
+          <div class="meta-item"><span class="meta-icon">📊</span><div><span class="meta-label">Difficulty</span><span class="meta-val">Mid Level</span></div></div>
+          <div class="meta-item"><span class="meta-icon">👥</span><div><span class="meta-label">Team Size</span><span class="meta-val">1–3 Students</span></div></div>
+        </div>
+        <a href="mailto:mrsolverlearninghub@gmail.com?subject=Payroll Management System Project" class="cta-btn">Get This Project →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     PROJECT 6 — Invoice & Billing System
+═══════════════════════════════════════════════ -->
+<section class="section" id="p6">
+  <div class="container">
+    <div class="project-card reveal">
+      <div class="project-number-badge">06</div>
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="project-icon-wrap" style="background:linear-gradient(135deg,rgba(249,115,22,0.2),rgba(234,88,12,0.1));">🧾</div>
+          <div class="project-info">
+            <span class="project-num">Chapter 04 › Project 06</span>
+            <h2 class="project-title">Invoice & Billing System</h2>
+            <p class="project-tagline">A professional invoicing tool for freelancers and small businesses to create, send, track, and manage invoices with PDF export and payment status tracking.</p>
+          </div>
+        </div>
+        <div class="card-badges">
+          <span class="badge badge-level">⚡ Basic–Mid Level</span>
+          <span class="badge badge-tech">MERN Stack</span>
+          <span class="badge badge-type">🧾 Billing</span>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="overview-text">
+          The Invoice & Billing System allows users to create professional invoices, add client details, list services/products with prices, apply tax, and generate downloadable PDF invoices. Users can track payment status (Paid, Pending, Overdue) and view monthly revenue summaries. This project is perfect for demonstrating dynamic form handling, PDF generation, and financial tracking in a web application.
+        </div>
+
+        <div class="features-section">
+          <div class="features-label">🔑 Core Features</div>
+          <div class="features-grid">
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Invoice Creation</strong> – Add items/services, quantity, rate, auto-calculate line totals</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Client Management</strong> – Store client name, email, address, phone for quick invoice fill</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Tax & Discount</strong> – Apply tax percentage and optional discounts on invoices</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Invoice PDF Export</strong> – Generate professional PDF invoice with company branding</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Payment Status</strong> – Mark invoices as Paid, Pending, or Overdue with color indicators</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Invoice History</strong> – View all past invoices with search, filter by status or client</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Auto Invoice Number</strong> – Sequential unique invoice numbers generated automatically</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Due Date Tracking</strong> – Set payment due dates with overdue auto-flagging</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Revenue Dashboard</strong> – Monthly/yearly income overview, outstanding amount summary</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Company Profile Setup</strong> – Set your business name, logo, address for invoice headers</div></div>
+          </div>
+        </div>
+
+        <div class="tech-section">
+          <div class="features-label">🛠️ Technology Stack</div>
+          <div class="tech-grid">
+            <div class="tech-pill"><span class="ticon">⚛️</span> React.js</div>
+            <div class="tech-pill"><span class="ticon">🟢</span> Node.js + Express</div>
+            <div class="tech-pill"><span class="ticon">🍃</span> MongoDB</div>
+            <div class="tech-pill"><span class="ticon">🔐</span> JWT Auth</div>
+            <div class="tech-pill"><span class="ticon">📄</span> jsPDF / html2pdf</div>
+            <div class="tech-pill"><span class="ticon">🎨</span> Tailwind CSS</div>
+            <div class="tech-pill"><span class="ticon">📊</span> Recharts</div>
+            <div class="tech-pill"><span class="ticon">📦</span> React Hook Form</div>
+          </div>
+        </div>
+
+        <div class="pages-section">
+          <div class="features-label">📄 Key Pages / Modules</div>
+          <div class="pages-grid">
+            <div class="page-item"><span class="page-icon">📊</span> Dashboard</div>
+            <div class="page-item"><span class="page-icon">➕</span> Create Invoice</div>
+            <div class="page-item"><span class="page-icon">📜</span> Invoice List</div>
+            <div class="page-item"><span class="page-icon">🧾</span> Invoice Detail / PDF</div>
+            <div class="page-item"><span class="page-icon">👥</span> Client Manager</div>
+            <div class="page-item"><span class="page-icon">💳</span> Payment Tracker</div>
+            <div class="page-item"><span class="page-icon">🏢</span> Company Settings</div>
+            <div class="page-item"><span class="page-icon">🔐</span> Login / Register</div>
+          </div>
+        </div>
+
+        <div class="timeline-section">
+          <div class="features-label">📅 Development Timeline</div>
+          <div class="timeline">
+            <div class="timeline-phase"><span class="phase-num">PHASE 01</span><span class="phase-name">Auth & Clients</span><span class="phase-weeks">Week 1</span></div>
+            <div class="timeline-phase"><span class="phase-num">PHASE 02</span><span class="phase-name">Invoice Builder</span><span class="phase-weeks">Week 2–3</span></div>
+            <div class="timeline-phase"><span class="phase-num">PHASE 03</span><span class="phase-name">PDF & Tracking</span><span class="phase-weeks">Week 4</span></div>
+            <div class="timeline-phase"><span class="phase-num">PHASE 04</span><span class="phase-name">Dashboard & Deploy</span><span class="phase-weeks">Week 5</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <div class="footer-meta">
+          <div class="meta-item"><span class="meta-icon">⏱️</span><div><span class="meta-label">Duration</span><span class="meta-val">5 Weeks</span></div></div>
+          <div class="meta-item"><span class="meta-icon">📊</span><div><span class="meta-label">Difficulty</span><span class="meta-val">Basic → Mid</span></div></div>
+          <div class="meta-item"><span class="meta-icon">👥</span><div><span class="meta-label">Team Size</span><span class="meta-val">1–2 Students</span></div></div>
+        </div>
+        <a href="mailto:mrsolverlearninghub@gmail.com?subject=Invoice & Billing System Project" class="cta-btn">Get This Project →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     PROJECT 7 — Complaint Management System
+═══════════════════════════════════════════════ -->
+<section class="section" id="p7">
+  <div class="container">
+    <div class="project-card reveal">
+      <div class="project-number-badge">07</div>
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="project-icon-wrap" style="background:linear-gradient(135deg,rgba(239,68,68,0.2),rgba(185,28,28,0.1));">📢</div>
+          <div class="project-info">
+            <span class="project-num">Chapter 04 › Project 07</span>
+            <h2 class="project-title">Complaint Management System</h2>
+            <p class="project-tagline">A platform where users submit complaints, track their resolution progress, and admins manage, assign, and resolve complaints with full audit trails.</p>
+          </div>
+        </div>
+        <div class="card-badges">
+          <span class="badge badge-level">⚡ Basic–Mid Level</span>
+          <span class="badge badge-tech">MERN Stack</span>
+          <span class="badge badge-type">📢 Complaints</span>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="overview-text">
+          The Complaint Management System allows users (customers, students, or citizens) to submit complaints with category, description, and optional image attachments. Admins receive complaints on their dashboard, assign them to team members, update resolution status, and close them when resolved. Users can track the live status of their complaints. This project demonstrates ticket-based workflow management with status transitions and role-based access.
+        </div>
+
+        <div class="features-section">
+          <div class="features-label">🔑 Core Features</div>
+          <div class="features-grid">
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Submit Complaint</strong> – User fills category, subject, description, and optional image attachment</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Complaint Categories</strong> – Technical, Service, Billing, General, etc. — configurable by admin</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Auto Ticket Number</strong> – Each complaint gets a unique tracking ID on submission</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Status Tracking</strong> – Open → In Progress → Resolved → Closed with user visibility</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Admin Assignment</strong> – Admin assigns complaints to specific team members</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Admin Response</strong> – Admin/Team writes resolution notes visible to the complaint owner</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Priority Levels</strong> – Low, Medium, High, Urgent priority flags for each complaint</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>User Dashboard</strong> – Users see all their complaints with current status and history</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Admin Dashboard</strong> – Stats: total, open, resolved, overdue complaints with charts</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Filter & Search</strong> – Filter by status, priority, category, or date range</div></div>
+          </div>
+        </div>
+
+        <div class="tech-section">
+          <div class="features-label">🛠️ Technology Stack</div>
+          <div class="tech-grid">
+            <div class="tech-pill"><span class="ticon">⚛️</span> React.js</div>
+            <div class="tech-pill"><span class="ticon">🟢</span> Node.js + Express</div>
+            <div class="tech-pill"><span class="ticon">🍃</span> MongoDB</div>
+            <div class="tech-pill"><span class="ticon">🔐</span> JWT Role Auth</div>
+            <div class="tech-pill"><span class="ticon">🖼️</span> Multer (Attachments)</div>
+            <div class="tech-pill"><span class="ticon">🎨</span> Tailwind CSS</div>
+            <div class="tech-pill"><span class="ticon">📊</span> Recharts</div>
+            <div class="tech-pill"><span class="ticon">📦</span> Context API</div>
+          </div>
+        </div>
+
+        <div class="pages-section">
+          <div class="features-label">📄 Key Pages / Modules</div>
+          <div class="pages-grid">
+            <div class="page-item"><span class="page-icon">➕</span> Submit Complaint</div>
+            <div class="page-item"><span class="page-icon">📋</span> My Complaints</div>
+            <div class="page-item"><span class="page-icon">🔍</span> Complaint Detail</div>
+            <div class="page-item"><span class="page-icon">📊</span> Admin Dashboard</div>
+            <div class="page-item"><span class="page-icon">📥</span> All Complaints</div>
+            <div class="page-item"><span class="page-icon">👤</span> Assign & Respond</div>
+            <div class="page-item"><span class="page-icon">🏷️</span> Category Manager</div>
+            <div class="page-item"><span class="page-icon">🔐</span> Login / Register</div>
+          </div>
+        </div>
+
+        <div class="timeline-section">
+          <div class="features-label">📅 Development Timeline</div>
+          <div class="timeline">
+            <div class="timeline-phase"><span class="phase-num">PHASE 01</span><span class="phase-name">Auth & Submission</span><span class="phase-weeks">Week 1</span></div>
+            <div class="timeline-phase"><span class="phase-num">PHASE 02</span><span class="phase-name">Admin Panel</span><span class="phase-weeks">Week 2–3</span></div>
+            <div class="timeline-phase"><span class="phase-num">PHASE 03</span><span class="phase-name">Status & Response</span><span class="phase-weeks">Week 4</span></div>
+            <div class="timeline-phase"><span class="phase-num">PHASE 04</span><span class="phase-name">Dashboard & Deploy</span><span class="phase-weeks">Week 5</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <div class="footer-meta">
+          <div class="meta-item"><span class="meta-icon">⏱️</span><div><span class="meta-label">Duration</span><span class="meta-val">5 Weeks</span></div></div>
+          <div class="meta-item"><span class="meta-icon">📊</span><div><span class="meta-label">Difficulty</span><span class="meta-val">Basic → Mid</span></div></div>
+          <div class="meta-item"><span class="meta-icon">👥</span><div><span class="meta-label">Team Size</span><span class="meta-val">1–2 Students</span></div></div>
+        </div>
+        <a href="mailto:mrsolverlearninghub@gmail.com?subject=Complaint Management System Project" class="cta-btn">Get This Project →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     PROJECT 8 — Help Desk Ticket System
+═══════════════════════════════════════════════ -->
+<section class="section" id="p8">
+  <div class="container">
+    <div class="project-card reveal">
+      <div class="project-number-badge">08</div>
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="project-icon-wrap" style="background:linear-gradient(135deg,rgba(168,85,247,0.2),rgba(126,34,206,0.1));">🎫</div>
+          <div class="project-info">
+            <span class="project-num">Chapter 04 › Project 08</span>
+            <h2 class="project-title">Help Desk Ticket System</h2>
+            <p class="project-tagline">An IT support ticketing system where users raise support tickets, agents respond and resolve them, and managers monitor team performance via dashboards.</p>
+          </div>
+        </div>
+        <div class="card-badges">
+          <span class="badge badge-level">⚡ Mid Level</span>
+          <span class="badge badge-tech">MERN Stack</span>
+          <span class="badge badge-type">🎫 Help Desk</span>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="overview-text">
+          The Help Desk Ticket System enables users to create support tickets for IT issues, service requests, or general inquiries. Support agents pick up or get assigned tickets, communicate through threaded replies, and resolve issues. Managers see real-time metrics: open tickets, average resolution time, agent workload, and SLA compliance. It demonstrates ticket lifecycle management, threaded messaging, and performance analytics.
+        </div>
+
+        <div class="features-section">
+          <div class="features-label">🔑 Core Features</div>
+          <div class="features-grid">
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Create Support Ticket</strong> – User submits ticket with subject, description, category, priority</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Three User Roles</strong> – User (submits), Agent (resolves), Manager (oversees) with separate views</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Ticket Assignment</strong> – Manager assigns tickets to agents; or agents self-pick from queue</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Threaded Replies</strong> – Conversation thread on each ticket between user and agent</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Status Workflow</strong> – New → Open → In Progress → Awaiting Reply → Resolved → Closed</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Priority & Category</strong> – Low/Medium/High/Critical priority; IT, Billing, General categories</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>File Attachments</strong> – Users and agents can attach screenshots or documents to tickets</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>User Ticket Dashboard</strong> – Users see their tickets with live status updates</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Agent Workqueue</strong> – Agents see assigned tickets, respond, and update status</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Manager Dashboard</strong> – Open tickets count, agent load, avg resolution time, charts</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Search & Filters</strong> – Filter tickets by status, priority, agent, date range</div></div>
+            <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Email-Style Notifications</strong> – In-app notification when ticket status changes or reply is added</div></div>
+          </div>
+        </div>
+
+        <div class="tech-section">
+          <div class="features-label">🛠️ Technology Stack</div>
+          <div class="tech-grid">
+            <div class="tech-pill"><span class="ticon">⚛️</span> React.js</div>
+            <div class="tech-pill"><span class="ticon">🟢</span> Node.js + Express</div>
+            <div class="tech-pill"><span class="ticon">🍃</span> MongoDB + Mongoose</div>
+            <div class="tech-pill"><span class="ticon">🔐</span> JWT Role-Based Auth</div>
+            <div class="tech-pill"><span class="ticon">🖼️</span> Multer / Cloudinary</div>
+            <div class="tech-pill"><span class="ticon">🎨</span> Tailwind CSS</div>
+            <div class="tech-pill"><span class="ticon">📊</span> Recharts</div>
+            <div class="tech-pill"><span class="ticon">📦</span> Redux Toolkit</div>
+            <div class="tech-pill"><span class="ticon">🔗</span> Axios + React Router</div>
+          </div>
+        </div>
+
+        <div class="pages-section">
+          <div class="features-label">📄 Key Pages / Modules</div>
+          <div class="pages-grid">
+            <div class="page-item"><span class="page-icon">➕</span> Create Ticket</div>
+            <div class="page-item"><span class="page-icon">📋</span> My Tickets (User)</div>
+            <div class="page-item"><span class="page-icon">💬</span> Ticket Detail / Chat</div>
+            <div class="page-item"><span class="page-icon">📥</span> Agent Workqueue</div>
+            <div class="page-item"><span class="page-icon">📊</span> Manager Dashboard</div>
+            <div class="page-item"><span class="page-icon">👥</span> Agent Management</div>
+            <div class="page-item"><span class="page-icon">🏷️</span> Category Settings</div>
+            <div class="page-item"><span class="page-icon">📈</span> Performance Reports</div>
+            <div class="page-item"><span class="page-icon">🔔</span> Notifications</div>
+            <div class="page-item"><span class="page-icon">🔐</span> Login / Register</div>
+          </div>
+        </div>
+
+        <div class="timeline-section">
+          <div class="features-label">📅 Development Timeline</div>
+          <div class="timeline">
+            <div class="timeline-phase"><span class="phase-num">PHASE 01</span><span class="phase-name">Auth & Roles</span><span class="phase-weeks">Week 1</span></div>
+            <div class="timeline-phase"><span class="phase-num">PHASE 02</span><span class="phase-name">Tickets & Replies</span><span class="phase-weeks">Week 2–3</span></div>
+            <div class="timeline-phase"><span class="phase-num">PHASE 03</span><span class="phase-name">Agent & Manager</span><span class="phase-weeks">Week 4–5</span></div>
+            <div class="timeline-phase"><span class="phase-num">PHASE 04</span><span class="phase-name">Reports & Notify</span><span class="phase-weeks">Week 6–7</span></div>
+            <div class="timeline-phase"><span class="phase-num">PHASE 05</span><span class="phase-name">Polish & Deploy</span><span class="phase-weeks">Week 8</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <div class="footer-meta">
+          <div class="meta-item"><span class="meta-icon">⏱️</span><div><span class="meta-label">Duration</span><span class="meta-val">8 Weeks</span></div></div>
+          <div class="meta-item"><span class="meta-icon">📊</span><div><span class="meta-label">Difficulty</span><span class="meta-val">Mid Level</span></div></div>
+          <div class="meta-item"><span class="meta-icon">👥</span><div><span class="meta-label">Team Size</span><span class="meta-val">2–4 Students</span></div></div>
+        </div>
+        <a href="mailto:mrsolverlearninghub@gmail.com?subject=Help Desk Ticket System Project" class="cta-btn">Get This Project →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     COMPANY / CONTACT
+═══════════════════════════════════════════════ -->
+<section class="company-section" id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Get Started Today</div>
+      <h2 class="section-title">Ready to Build Your Project?</h2>
+      <p class="section-desc">Contact our expert development team. We guide Computer Science students from proposal to deployment with complete source code and documentation.</p>
+    </div>
+
+    <div class="company-card reveal">
+      <div class="company-logo-big">🔷</div>
+      <h2 class="company-name">MR Solver Tech & IT Learning Hub</h2>
+      <p class="company-tagline">Empowering CS Students with Real-World Project Development</p>
+
+      <div class="contact-grid">
+        <a href="mailto:mrsolverlearninghub@gmail.com" class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div class="contact-info">
+            <span class="contact-type">Email Us</span>
+            <span class="contact-val">mrsolverlearninghub@gmail.com</span>
+          </div>
+        </a>
+        <a href="tel:03478932237" class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-info">
+            <span class="contact-type">Call / WhatsApp</span>
+            <span class="contact-val">03478932237</span>
+          </div>
+        </a>
+        <a href="https://mrsolverlearninghub.com" target="_blank" class="contact-item">
+          <div class="contact-icon">🌐</div>
+          <div class="contact-info">
+            <span class="contact-type">Website</span>
+            <span class="contact-val">mrsolverlearninghub.com</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="team-row">
+        <div class="team-member">
+          <div class="member-avatar">👨‍💼</div>
+          <div class="member-info">
+            <span class="member-name">MR Amjad Ali</span>
+            <span class="member-role">Director / MR Solver</span>
+          </div>
+        </div>
+        <div class="team-sep"></div>
+        <div class="team-member">
+          <div class="member-avatar">👨‍💻</div>
+          <div class="member-info">
+            <span class="member-name">Muhammad Abdullah</span>
+            <span class="member-role">Development Head</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p class="footer-text">
+    © 2025 <span>MR Solver Tech & IT Learning Hub</span> · Chapter 4: Business Project Proposals · All Rights Reserved
+  </p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.08 });
+  revealEls.forEach(el => revealObs.observe(el));
+
+  // Back to Top
+  const backBtn = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    backBtn.classList.toggle('show', window.scrollY > 600);
+    const nav = document.querySelector('.main-nav');
+    nav.style.background = window.scrollY > 50
+      ? 'rgba(10,10,20,0.97)'
+      : 'rgba(10,10,20,0.88)';
+  });
+</script>
+</body>
+</html>
